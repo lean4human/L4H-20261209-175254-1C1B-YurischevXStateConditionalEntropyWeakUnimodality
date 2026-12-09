@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_1,\\ldots,p_5$ be real parameters and $x\\in[0,1]$. Set",
+      "id": "parameters-and-domain",
+      "lean_fragment": "/-- The weak unimodality hypothesis for f₁ in Yurischev's Introduction and Appendix. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p₁ p₂ p₃ p₄ p₅ : ℝ,\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, YurischevXState.ArgsNonneg x p₁ p₂ p₃ p₄ p₅) →\n      YurischevXState.WeaklyUnimodal (fun x => YurischevXState.f1 x p₁ p₂ p₃ p₄ p₅) 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5x)^2+4w^2(1-x^2),\\\\\nq_\\pm(x)&=\\frac{1\\pm p_2x}{2},\\\\\na_{1,\\pm}(x)&=\\frac{1+p_2x\\pm\\sqrt{r_1(x)}}{4},\\\\\na_{2,\\pm}(x)&=\\frac{1-p_2x\\pm\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$",
+      "id": "radicands-and-shannon-inputs",
+      "lean_fragment": "noncomputable def YurischevXState.wParam (p₃ p₄ : ℝ) : ℝ := (|p₃ + p₄| + |p₃ - p₄|) / 4\n\nnoncomputable def YurischevXState.r1 (x p₁ p₃ p₄ p₅ : ℝ) : ℝ :=\n  (p₁ + p₅ * x) ^ 2 + 4 * YurischevXState.wParam p₃ p₄ ^ 2 * (1 - x ^ 2)\n\nnoncomputable def YurischevXState.r2 (x p₁ p₃ p₄ p₅ : ℝ) : ℝ :=\n  (p₁ - p₅ * x) ^ 2 + 4 * YurischevXState.wParam p₃ p₄ ^ 2 * (1 - x ^ 2)\n\n/-- The conditional entropy in equation (A1). -/\nnoncomputable def YurischevXState.f1 (x p₁ p₂ p₃ p₄ p₅ : ℝ) : ℝ :=\n  -YurischevXState.h2 ((1 + p₂ * x) / 2) ((1 - p₂ * x) / 2) +\n    YurischevXState.h4\n      ((1 + p₂ * x + √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 + p₂ * x - √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x + √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x - √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k=2,4$, let $h_k(t_1,\\ldots,t_k)=-\\sum_{i=1}^k t_i\\log_2 t_i$ denote Shannon entropy in bits, with $0\\log_2 0=0$. The conditional entropy in equation (A1) is",
+      "id": "shannon-entropies-in-bits",
+      "lean_fragment": "/-- Finite Shannon entropy in nats, using the zero-term convention of negMulLog. -/\nnoncomputable def YurischevXState.shannonEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ :=\n  ∑ i, Real.negMulLog (p i)\n\n/-- Binary Shannon entropy in bits. -/\nnoncomputable def YurischevXState.h2 (a b : ℝ) : ℝ :=\n  YurischevXState.shannonEntropy ![a, b] / Real.log 2\n\n/-- Quaternary Shannon entropy in bits. -/\nnoncomputable def YurischevXState.h4 (a b c d : ℝ) : ℝ :=\n  YurischevXState.shannonEntropy ![a, b, c, d] / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_1(x)=-h_2(q_+(x),q_-(x))+\nh_4(a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)).\n$$",
+      "id": "a1-conditional-entropy",
+      "lean_fragment": "/-- The conditional entropy in equation (A1). -/\nnoncomputable def YurischevXState.f1 (x p₁ p₂ p₃ p₄ p₅ : ℝ) : ℝ :=\n  -YurischevXState.h2 ((1 + p₂ * x) / 2) ((1 - p₂ * x) / 2) +\n    YurischevXState.h4\n      ((1 + p₂ * x + √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 + p₂ * x - √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x + √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x - √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A parameter tuple is admissible if $q_+(x),q_-(x),a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)\\ge 0$ for every $x\\in[0,1]$. The arguments of each entropy sum to one by their formulas. The measurement coordinate is $x=\\cos\\theta$ for $\\theta\\in[0,\\pi/2]$.",
+      "id": "pointwise-admissibility",
+      "lean_fragment": "/-- The two binary and four quaternary Shannon arguments are nonnegative at x. -/\ndef YurischevXState.ArgsNonneg (x p₁ p₂ p₃ p₄ p₅ : ℝ) : Prop :=\n  0 ≤ (1 + p₂ * x) / 2 ∧ 0 ≤ (1 - p₂ * x) / 2 ∧\n    0 ≤ (1 + p₂ * x + √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 + p₂ * x - √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 - p₂ * x + √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 - p₂ * x - √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible parameter tuple, does there exist $x_m\\in[0,1]$ such that $f_1$ is nondecreasing on $[0,x_m]$ and nonincreasing on $[x_m,1]$, or nonincreasing on $[0,x_m]$ and nondecreasing on $[x_m,1]$?",
+      "id": "weak-peak-or-valley",
+      "lean_fragment": "/-- Weak unimodality in the maximum or minimum form on a closed interval. -/\ndef YurischevXState.WeaklyUnimodal (f : ℝ → ℝ) (a b : ℝ) : Prop :=\n  ∃ xm ∈ Set.Icc a b,\n    (MonotoneOn f (Set.Icc a xm) ∧ AntitoneOn f (Set.Icc xm b)) ∨\n      (AntitoneOn f (Set.Icc a xm) ∧ MonotoneOn f (Set.Icc xm b))\n\n/-- The weak unimodality hypothesis for f₁ in Yurischev's Introduction and Appendix. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p₁ p₂ p₃ p₄ p₅ : ℝ,\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, YurischevXState.ArgsNonneg x p₁ p₂ p₃ p₄ p₅) →\n      YurischevXState.WeaklyUnimodal (fun x => YurischevXState.f1 x p₁ p₂ p₃ p₄ p₅) 0 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d20265f1c2733a360b113c11dbba8fda558f0ce6",
+  "reading": {
+    "en": {
+      "contribution": "The target applies the Appendix definition of weak unimodality to the equation (A1) conditional entropy for every admissible real parameter tuple.",
+      "credit": "M. A. Yurischev proposed the hypothesis in arXiv:1702.03728v3. The fixed TrureTuring result is a later Lean disproof of the registered weak-unimodality claim.",
+      "motivation": "Yurischev invokes unimodality to study when a conditional-entropy extremum appears or disappears as the measurement angle varies.",
+      "statement": "Let $p_1,\\ldots,p_5$ be real parameters and $x\\in[0,1]$. Set\n$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5x)^2+4w^2(1-x^2),\\\\\nq_\\pm(x)&=\\frac{1\\pm p_2x}{2},\\\\\na_{1,\\pm}(x)&=\\frac{1+p_2x\\pm\\sqrt{r_1(x)}}{4},\\\\\na_{2,\\pm}(x)&=\\frac{1-p_2x\\pm\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$\nFor $k=2,4$, let $h_k(t_1,\\ldots,t_k)=-\\sum_{i=1}^k t_i\\log_2 t_i$ denote Shannon entropy in bits, with $0\\log_2 0=0$. The conditional entropy in equation (A1) is\n$$\nf_1(x)=-h_2(q_+(x),q_-(x))+\nh_4(a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)).\n$$\nFor every admissible parameter tuple, does there exist $x_m\\in[0,1]$ such that $f_1$ is nondecreasing on $[0,x_m]$ and nonincreasing on $[x_m,1]$, or nonincreasing on $[0,x_m]$ and nondecreasing on $[x_m,1]$?",
+      "title": "Yurischev’s weak unimodality hypothesis for two-qubit X-state conditional entropy"
+    },
+    "zh": {
+      "contribution": "本题将论文附录的弱单峰性定义用于式 (A1) 的条件熵，量化所有满足 Shannon 参数非负条件的实参数组。",
+      "credit": "M. A. Yurischev 在 arXiv:1702.03728v3 提出单峰性假说。TrureTuring 的固定 Lean 声明随后否证了本题登记的弱单峰性命题。",
+      "motivation": "Yurischev 用条件熵的单峰性假说解释测量角度变化时区间内部极值的出现和消失。",
+      "statement": "设 $p_1,\\ldots,p_5$ 为实参数，$x\\in[0,1]$。令\n$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5x)^2+4w^2(1-x^2),\\\\\nq_\\pm(x)&=\\frac{1\\pm p_2x}{2},\\\\\na_{1,\\pm}(x)&=\\frac{1+p_2x\\pm\\sqrt{r_1(x)}}{4},\\\\\na_{2,\\pm}(x)&=\\frac{1-p_2x\\pm\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$\n对 $k=2,4$，记 $h_k(t_1,\\ldots,t_k)=-\\sum_{i=1}^k t_i\\log_2 t_i$ 为以比特为单位的 Shannon 熵，约定 $0\\log_2 0=0$。式 (A1) 中的条件熵为\n$$\nf_1(x)=-h_2(q_+(x),q_-(x))+\nh_4(a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)).\n$$\n对每组满足假设的参数，是否都存在 $x_m\\in[0,1]$，使得 $f_1$ 在 $[0,x_m]$ 上单调不减且在 $[x_m,1]$ 上单调不增，或在 $[0,x_m]$ 上单调不增且在 $[x_m,1]$ 上单调不减？",
+      "title": "Yurischev 关于双量子比特 X 态条件熵的弱单峰性假说"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-175254-1C1B-YurischevXStateConditionalEntropyWeakUnimodality",
+  "review_scope": {
+    "boundary_cases": "The bounds include both endpoints and the splitting point may be an endpoint. Weak inequalities admit equality, including plateaus and zero Shannon inputs.",
+    "correspondence": {
+      "conclusion": "For each admissible tuple, a point in the closed interval splits f₁ into two weakly monotone pieces, with the directions changing from increasing to decreasing or the reverse.",
+      "correspondence": "The literal source excerpts and Lean fragments account for every definition and quantifier of the frozen proposition. The cosine change of variable represents the same measurement interval in reverse order.",
+      "definitions": "The Appendix definitions of w, the two radicands and the Shannon inputs give equation (A1). The Lean finite entropy sums use base two via division by Real.log 2.",
+      "hypotheses": "All five parameters are real. For every x in the closed unit interval, the two binary and four quaternary Shannon inputs must be nonnegative.",
+      "reviewer": "site-review-I1It2fmEfsMeWqZ8EBt38WO8qdgAzQJse3IB5HZ5MYs",
+      "scope": "The registered proposition is the Introduction hypothesis for f₁ in the sense of the Appendix weak definition. Page 22 separately states the literal interior-extremum bounds for f₁ and f₂.",
+      "source_statement": "The Introduction on PDF page 3 poses the unimodality hypothesis and §7 on page 20 identifies it as open. Appendix pages 20–21 give the weak definition and equation (A1)."
+    },
+    "dependencies": "The target imports only Mathlib and uses its real arithmetic, finite sums and monotonicity. The upstream TrureTuring theorem is used by the separate Solution.lean file.",
+    "domains": "The domain is the real closed unit interval in x, with five real parameters and the Appendix pointwise admissibility guard. Footnote 5 explains the general X-state scope of the formula.",
+    "nonvacuity": "The tuple with all five parameters zero gives two entries one half and four entries one quarter at every x, so it satisfies the pointwise premise.",
+    "preparer": "site-publication-d20265f1c2733a360b113c11dbba8fda558f0ce6",
+    "reviewer": "site-review-I1It2fmEfsMeWqZ8EBt38WO8qdgAzQJse3IB5HZ5MYs",
+    "source_sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59",
+    "target_digest": "dd4922ff1e42bfabbcfa720c9163677a8e150f943d39c4016bc916c9e3ac7176"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. A. Yurischev"
+    ],
+    "locator": "arXiv:1702.03728v3, Introduction, PDF p. 3, and Appendix, PDF pp. 20–22. Equation (A1) defines f₁ on p. 21. The weak monotonicity definition on p. 20 specifies the form of the f₁ hypothesis registered here. The unnumbered Conjecture on p. 22 asks for a bound on interior local extrema of f₁ and f₂.",
+    "path": "README.md",
+    "prior_credit": "Yurischev formulates the weak unimodality hypothesis and reports examples in the cited version. The cited fixed TrureTuring declaration refutes the universal weak-unimodality claim for the conditional entropy f₁.",
+    "revision": "d20265f1c2733a360b113c11dbba8fda558f0ce6",
+    "sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59"
+  },
+  "source_digest": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59",
+  "sources": {
+    "README.md": {
+      "sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Finite Shannon entropy in nats, using the zero-term convention of negMulLog. -/\nnoncomputable def YurischevXState.shannonEntropy {ι : Type*} [Fintype ι] (p : ι → ℝ) : ℝ :=\n  ∑ i, Real.negMulLog (p i)\n\n/-- Binary Shannon entropy in bits. -/\nnoncomputable def YurischevXState.h2 (a b : ℝ) : ℝ :=\n  YurischevXState.shannonEntropy ![a, b] / Real.log 2\n\n/-- Quaternary Shannon entropy in bits. -/\nnoncomputable def YurischevXState.h4 (a b c d : ℝ) : ℝ :=\n  YurischevXState.shannonEntropy ![a, b, c, d] / Real.log 2\n\nnoncomputable def YurischevXState.wParam (p₃ p₄ : ℝ) : ℝ := (|p₃ + p₄| + |p₃ - p₄|) / 4\n\nnoncomputable def YurischevXState.r1 (x p₁ p₃ p₄ p₅ : ℝ) : ℝ :=\n  (p₁ + p₅ * x) ^ 2 + 4 * YurischevXState.wParam p₃ p₄ ^ 2 * (1 - x ^ 2)\n\nnoncomputable def YurischevXState.r2 (x p₁ p₃ p₄ p₅ : ℝ) : ℝ :=\n  (p₁ - p₅ * x) ^ 2 + 4 * YurischevXState.wParam p₃ p₄ ^ 2 * (1 - x ^ 2)\n\n/-- The conditional entropy in equation (A1). -/\nnoncomputable def YurischevXState.f1 (x p₁ p₂ p₃ p₄ p₅ : ℝ) : ℝ :=\n  -YurischevXState.h2 ((1 + p₂ * x) / 2) ((1 - p₂ * x) / 2) +\n    YurischevXState.h4\n      ((1 + p₂ * x + √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 + p₂ * x - √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x + √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)\n      ((1 - p₂ * x - √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4)\n\n/-- The two binary and four quaternary Shannon arguments are nonnegative at x. -/\ndef YurischevXState.ArgsNonneg (x p₁ p₂ p₃ p₄ p₅ : ℝ) : Prop :=\n  0 ≤ (1 + p₂ * x) / 2 ∧ 0 ≤ (1 - p₂ * x) / 2 ∧\n    0 ≤ (1 + p₂ * x + √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 + p₂ * x - √(YurischevXState.r1 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 - p₂ * x + √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4 ∧\n    0 ≤ (1 - p₂ * x - √(YurischevXState.r2 x p₁ p₃ p₄ p₅)) / 4\n\n/-- Weak unimodality in the maximum or minimum form on a closed interval. -/\ndef YurischevXState.WeaklyUnimodal (f : ℝ → ℝ) (a b : ℝ) : Prop :=\n  ∃ xm ∈ Set.Icc a b,\n    (MonotoneOn f (Set.Icc a xm) ∧ AntitoneOn f (Set.Icc xm b)) ∨\n      (AntitoneOn f (Set.Icc a xm) ∧ MonotoneOn f (Set.Icc xm b))\n\n/-- The weak unimodality hypothesis for f₁ in Yurischev's Introduction and Appendix. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p₁ p₂ p₃ p₄ p₅ : ℝ,\n    (∀ x ∈ Set.Icc (0 : ℝ) 1, YurischevXState.ArgsNonneg x p₁ p₂ p₃ p₄ p₅) →\n      YurischevXState.WeaklyUnimodal (fun x => YurischevXState.f1 x p₁ p₂ p₃ p₄ p₅) 0 1\n",
+    "state": "preparing",
+    "target_digest": "dd4922ff1e42bfabbcfa720c9163677a8e150f943d39c4016bc916c9e3ac7176"
+  },
+  "target_id": "proposition"
+}
