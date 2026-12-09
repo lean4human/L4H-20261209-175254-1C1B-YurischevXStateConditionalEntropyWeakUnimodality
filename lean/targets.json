@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-175254-1C1B-YurischevXStateConditionalEntropyWeakUnimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p_1,\\ldots,p_5$ be real parameters and $x\\in[0,1]$. Set\n$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5x)^2+4w^2(1-x^2),\\\\\nq_\\pm(x)&=\\frac{1\\pm p_2x}{2},\\\\\na_{1,\\pm}(x)&=\\frac{1+p_2x\\pm\\sqrt{r_1(x)}}{4},\\\\\na_{2,\\pm}(x)&=\\frac{1-p_2x\\pm\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$\nFor $k=2,4$, let $h_k(t_1,\\ldots,t_k)=-\\sum_{i=1}^k t_i\\log_2 t_i$ denote Shannon entropy in bits, with $0\\log_2 0=0$. The conditional entropy in equation (A1) is\n$$\nf_1(x)=-h_2(q_+(x),q_-(x))+\nh_4(a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)).\n$$\nFor every admissible parameter tuple, does there exist $x_m\\in[0,1]$ such that $f_1$ is nondecreasing on $[0,x_m]$ and nonincreasing on $[x_m,1]$, or nonincreasing on $[0,x_m]$ and nondecreasing on $[x_m,1]$?",
+          "title": "Yurischev’s weak unimodality hypothesis for two-qubit X-state conditional entropy",
+          "value": "Weak unimodality would give the conditional entropy at most one change of monotonicity as the measurement angle varies. The paper uses this hypothesis in its account of the appearance and disappearance of interior extrema."
+        },
+        "zh": {
+          "statement": "设 $p_1,\\ldots,p_5$ 为实参数，$x\\in[0,1]$。令\n$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5x)^2+4w^2(1-x^2),\\\\\nq_\\pm(x)&=\\frac{1\\pm p_2x}{2},\\\\\na_{1,\\pm}(x)&=\\frac{1+p_2x\\pm\\sqrt{r_1(x)}}{4},\\\\\na_{2,\\pm}(x)&=\\frac{1-p_2x\\pm\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$\n对 $k=2,4$，记 $h_k(t_1,\\ldots,t_k)=-\\sum_{i=1}^k t_i\\log_2 t_i$ 为以比特为单位的 Shannon 熵，约定 $0\\log_2 0=0$。式 (A1) 中的条件熵为\n$$\nf_1(x)=-h_2(q_+(x),q_-(x))+\nh_4(a_{1,+}(x),a_{1,-}(x),a_{2,+}(x),a_{2,-}(x)).\n$$\n对每组满足假设的参数，是否都存在 $x_m\\in[0,1]$，使得 $f_1$ 在 $[0,x_m]$ 上单调不减且在 $[x_m,1]$ 上单调不增，或在 $[0,x_m]$ 上单调不增且在 $[x_m,1]$ 上单调不减？",
+          "title": "Yurischev 关于双量子比特 X 态条件熵的弱单峰性假说",
+          "value": "若弱单峰性成立，条件熵随测量角度变化时至多改变一次单调方向。论文以这一假说为依据，讨论区间内部极值的出现与消失。"
+        }
+      },
+      "source": {
+        "authors": [
+          "M. A. Yurischev"
+        ],
+        "locator": "arXiv:1702.03728v3, Introduction, PDF p. 3, and Appendix, PDF pp. 20–22. Equation (A1) defines f₁ on p. 21. The weak monotonicity definition on p. 20 specifies the form of the f₁ hypothesis registered here. The unnumbered Conjecture on p. 22 asks for a bound on interior local extrema of f₁ and f₂.",
+        "path": "README.md",
+        "prior_credit": "Yurischev formulates the weak unimodality hypothesis and reports examples in the cited version. The cited fixed TrureTuring declaration refutes the universal weak-unimodality claim for the conditional entropy f₁.",
+        "revision": "d20265f1c2733a360b113c11dbba8fda558f0ce6",
+        "sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59"
+      },
+      "state": "preparing",
+      "target_digest": "dd4922ff1e42bfabbcfa720c9163677a8e150f943d39c4016bc916c9e3ac7176"
+    }
+  }
 }
