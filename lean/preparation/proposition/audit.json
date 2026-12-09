@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain contains both measurement endpoints. The real parameters are unrestricted by membership in the symmetric XXZ subclass.",
+      "clause": "parameters-and-domain",
+      "conclusion": "Each admissible tuple must have the weak unimodality property for its own function of x on the closed unit interval.",
+      "definitions": "The symbols p₁ through p₅ are the effective parameters used in the Appendix. The point x is the cosine measurement coordinate.",
+      "dependencies": "The target uses Mathlib real numbers and Set.Icc together with the local admissibility and weak unimodality predicates.",
+      "hypotheses": "Admissibility constrains the same parameter tuple at every x in the interval, as expressed by the antecedent inside the universal quantifier.",
+      "nonvacuity": "At the zero parameter tuple, both binary inputs are one half and all four quaternary inputs are one quarter at every x.",
+      "quantifiers": "The five parameters are universally quantified as ordered real variables. The measurement variable ranges over the real closed unit interval.",
+      "scope_and_credit": "Yurischev gives this five-real-parameter setup in the Appendix before equation (A1). Footnote 5 identifies the general X-state expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radicands may vanish. When this happens the corresponding plus and minus inputs coincide and both terms remain in the entropy.",
+      "clause": "radicands-and-shannon-inputs",
+      "conclusion": "The very same two binary inputs and four quaternary inputs occur in the Lean f1 definition and the six admissibility inequalities.",
+      "definitions": "The two absolute values defining w, both squared radicands, the two halves and the four quarters agree with equation (A1) term for term.",
+      "dependencies": "These definitions use Mathlib absolute value, real square root and arithmetic. The formula wParam is shared by the two radicands.",
+      "hypotheses": "For x in the closed unit interval, one minus x squared is nonnegative. The two real square roots therefore act on nonnegative radicands.",
+      "nonvacuity": "For the zero tuple the radicands are zero and all six inputs are positive throughout the closed interval.",
+      "quantifiers": "The parameters are fixed while x varies throughout the interval. Each plus or minus notation designates two inputs with the indicated signs.",
+      "scope_and_credit": "The underlying definitions are Yurischev’s equation (A1) and the formulas immediately after equation (A2) in the Appendix.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries contribute zero under Real.negMulLog. The positive divisor Real.log 2 preserves the relevant order comparisons.",
+      "clause": "shannon-entropies-in-bits",
+      "conclusion": "The entropy convention is negative t times the base-two logarithm, with the contribution at t equal to zero defined as zero.",
+      "definitions": "Lean sums Real.negMulLog over a finite index type and divides each of the two instantiated sums by Real.log 2 to produce bits.",
+      "dependencies": "The implementation uses Mathlib finite sums, Fintype, Real.negMulLog and Real.log. Normalization follows from the two explicit lists of inputs.",
+      "hypotheses": "The displayed arguments are probability vectors under admissibility. Pairwise cancellation in their numerators gives a sum of one for each vector.",
+      "nonvacuity": "The uniform binary and quaternary vectors realize entropies of one bit and two bits, respectively, in the zero parameter example.",
+      "quantifiers": "The summation has one term for each of the k entries. The binary and quaternary instances have k equal to two and four respectively.",
+      "scope_and_credit": "The Appendix gives both Shannon entropies and their bit bounds. Scaling from natural logarithms to bits preserves the monotonicity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same expression is used at x equal to zero and one, and it retains zero-input terms via the continuous Shannon convention.",
+      "clause": "a1-conditional-entropy",
+      "conclusion": "The displayed expression for f₁ is equation (A1). It is the function supplied to WeaklyUnimodal in wishpool_target_prop.",
+      "definitions": "The two-input Shannon entropy has coefficient minus one. The four-input Shannon entropy has coefficient plus one, with the r₁ pair first.",
+      "dependencies": "The expression depends on the local h2 and h4 definitions and on the two radicands r1 and r2 from the same target file.",
+      "hypotheses": "Pointwise nonnegativity and the automatic unit sums put the argument vectors in their probability simplices for every admissible tuple.",
+      "nonvacuity": "The functions are defined on the full stated interval for the admissible zero tuple, where f₁ is constantly one bit.",
+      "quantifiers": "For every x and fixed five-parameter tuple in the stated domain, the displayed expression defines the single real function of x used in the claim.",
+      "scope_and_credit": "Yurischev labels f₁ conditional entropy in equation (A1). Equation (A2) presents the separate post-measurement function f₂.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequalities allow zero-valued Shannon inputs. The pointwise condition applies to both endpoints and to every interior point.",
+      "clause": "pointwise-admissibility",
+      "conclusion": "Admissibility is the antecedent of the implication to weak unimodality. Alpha and q terms retain the same signs as in the definition of f₁.",
+      "definitions": "ArgsNonneg contains one weak inequality for each of the two binary inputs and each of the four quaternary inputs.",
+      "dependencies": "The pointwise guard uses Set.Icc and Mathlib real weak order. The Lean target is already written in x, the coordinate of equation (A1).",
+      "hypotheses": "The Appendix requires nonnegative arguments. Both entropy vectors sum to one by their formulas. The cosine coordinate explains the chosen interval.",
+      "nonvacuity": "The zero tuple satisfies all six conditions for every x, so the admissible domain is nonempty.",
+      "quantifiers": "For each parameter tuple the six conjuncts are required at every x in the closed unit interval. The outer binder enforces that condition pointwise.",
+      "scope_and_credit": "The nonnegativity clause comes from the Appendix conjecture on page 22. The four inputs of f₂ already occur among the six inputs of f₁.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoints are permitted choices of splitting point. Constant functions and plateaus are admitted by the weak comparisons.",
+      "clause": "weak-peak-or-valley",
+      "conclusion": "A peak is weakly increasing then weakly decreasing. A valley is weakly decreasing then weakly increasing. The target states the positive hypothesis.",
+      "definitions": "MonotoneOn and AntitoneOn give the two possible orders of weak monotonicity on Set.Icc 0 xm and Set.Icc xm 1.",
+      "dependencies": "The frozen proposition depends on Mathlib monotonicity predicates and the preceding local definitions. The cited disproof is separate from the proposition.",
+      "hypotheses": "The universal quantification is gated by admissibility, with one choice of splitting point and one weak monotonicity pattern per tuple.",
+      "nonvacuity": "The admissible zero tuple yields a constant function, which satisfies each weak monotonicity pattern. General validity remains the substantive claim.",
+      "quantifiers": "Each admissible tuple has the obligation to admit an existential splitting point in the closed interval. The two allowed patterns form a disjunction.",
+      "scope_and_credit": "Yurischev poses the unimodality hypothesis in the Introduction and defines both weak forms in the Appendix. The literal interior-extremum count has distinct wording.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "517c0e85bafe0585de3e331b3129dd104da5cdaf2fe6662acf1b971fe695693a",
+  "repository": "lean4human/L4H-20261209-175254-1C1B-YurischevXStateConditionalEntropyWeakUnimodality",
+  "reviewer_operation": "site-review-I1It2fmEfsMeWqZ8EBt38WO8qdgAzQJse3IB5HZ5MYs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the complete frozen proposition. It includes ordered real parameters and closed domain, radicands and input signs, binary and quaternary Shannon entropy including zero, equation (A1), pointwise admissibility, and the quantified disjunction of the weak peak and valley patterns. Appendix page 20 supplies both weak forms, page 21 supplies equation (A1), and page 22 states the admissibility condition and a separate interior-extremum wording. The bilingual publication fields agree with this scope and the frozen English manuscript anchors are exact.",
+  "source_digest": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59",
+  "target_id": "proposition"
+}

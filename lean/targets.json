@@ -24,6 +24,30 @@
           "value": "若弱单峰性成立，条件熵随测量角度变化时至多改变一次单调方向。论文以这一假说为依据，讨论区间内部极值的出现与消失。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include both endpoints and the splitting point may be an endpoint. Weak inequalities admit equality, including plateaus and zero Shannon inputs.",
+        "correspondence": {
+          "conclusion": "For each admissible tuple, a point in the closed interval splits f₁ into two weakly monotone pieces, with the directions changing from increasing to decreasing or the reverse.",
+          "correspondence": "The literal source excerpts and Lean fragments account for every definition and quantifier of the frozen proposition. The cosine change of variable represents the same measurement interval in reverse order.",
+          "definitions": "The Appendix definitions of w, the two radicands and the Shannon inputs give equation (A1). The Lean finite entropy sums use base two via division by Real.log 2.",
+          "hypotheses": "All five parameters are real. For every x in the closed unit interval, the two binary and four quaternary Shannon inputs must be nonnegative.",
+          "reviewer": "site-review-I1It2fmEfsMeWqZ8EBt38WO8qdgAzQJse3IB5HZ5MYs",
+          "scope": "The registered proposition is the Introduction hypothesis for f₁ in the sense of the Appendix weak definition. Page 22 separately states the literal interior-extremum bounds for f₁ and f₂.",
+          "source_statement": "The Introduction on PDF page 3 poses the unimodality hypothesis and §7 on page 20 identifies it as open. Appendix pages 20–21 give the weak definition and equation (A1)."
+        },
+        "dependencies": "The target imports only Mathlib and uses its real arithmetic, finite sums and monotonicity. The upstream TrureTuring theorem is used by the separate Solution.lean file.",
+        "domains": "The domain is the real closed unit interval in x, with five real parameters and the Appendix pointwise admissibility guard. Footnote 5 explains the general X-state scope of the formula.",
+        "evidence": {
+          "audit_sha256": "c7eb5eaba9c8d9b06b79f4135747105e286f8c4dedae4f4173b80ea5a7f98ba8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "517c0e85bafe0585de3e331b3129dd104da5cdaf2fe6662acf1b971fe695693a"
+        },
+        "nonvacuity": "The tuple with all five parameters zero gives two entries one half and four entries one quarter at every x, so it satisfies the pointwise premise.",
+        "preparer": "site-publication-d20265f1c2733a360b113c11dbba8fda558f0ce6",
+        "reviewer": "site-review-I1It2fmEfsMeWqZ8EBt38WO8qdgAzQJse3IB5HZ5MYs",
+        "source_sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59",
+        "target_digest": "dd4922ff1e42bfabbcfa720c9163677a8e150f943d39c4016bc916c9e3ac7176"
+      },
       "source": {
         "authors": [
           "M. A. Yurischev"
@@ -34,7 +58,7 @@
         "revision": "d20265f1c2733a360b113c11dbba8fda558f0ce6",
         "sha256": "003e499be6545006bb13d5616ed579486ca0e62c82e22794296c385af5015b59"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd4922ff1e42bfabbcfa720c9163677a8e150f943d39c4016bc916c9e3ac7176"
     }
   }
